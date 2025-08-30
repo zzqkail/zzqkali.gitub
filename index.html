@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第五域.404 - 信息安全资源中心</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #131a2a;
+            --accent-color: #00d0ff;
+            --accent-secondary: #7e42f5;
+            --text-primary: #e6eef5;
+            --text-secondary: #a0b3c9;
+            --card-bg: rgba(25, 32, 50, 0.6);
+            --card-border: rgba(66, 133, 244, 0.15);
+            --glow-intensity: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #0d1422 100%);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(37, 86, 255, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(126, 66, 245, 0.1) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(0, 208, 255, 0.5);
+        }
+        
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .qq-group {
+            background: rgba(0, 98, 255, 0.1);
+            border: 1px solid rgba(0, 98, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 500px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 98, 255, 0.2);
+        }
+        
+        .qq-group h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .qq-group .group-name {
+            font-size: 1.4rem;
+            color: #fff;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .qq-group .group-number {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+            pointer-events: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 208, 255, 0.2);
+            border-color: rgba(0, 208, 255, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+        
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .links {
+            list-style: none;
+        }
+        
+        .links li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .links li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            font-size: 0.8rem;
+        }
+        
+        .links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+        
+        .links a i {
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .team-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .team-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            background: rgba(25, 32, 50, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .team-member .role {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .team-member .name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .team-member .nickname {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .feedback-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feedback-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+        
+        .feedback-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(25, 32, 50, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(0, 208, 255, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 208, 255, 0.3);
+        }
+        
+        .tutorials-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tutorials-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .video-card {
+            background: rgba(25, 32, 50, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-thumb {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .video-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .glow-1 {
+            top: 10%;
+            left: 5%;
+            background: var(--accent-color);
+        }
+        
+        .glow-2 {
+            bottom: 15%;
+            right: 5%;
+            background: var(--accent-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feedback-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo"><i class="fas fa-shield-alt"></i></div>
+            <h1>第五域.404</h1>
+            <p class="subtitle">高级信息安全资源中心 - 为您提供渗透测试、编程开发与网络安全的一站式专业资源导航</p>
+            
+            <div class="qq-group">
+                <h3><i class="fab fa-qq"></i> 官方QQ群</h3>
+                <div class="group-name">第五域.404</div>
+                <div class="group-number">群号: 904027394</div>
+                <p>欢迎加入我们的技术交流社区</p>
+            </div>
+        </header>
+        
+        <div class="team-section">
+            <h2><i class="fas fa-users-cog"></i> 技术人员名单</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="role">群主</div>
+                    <div class="name">回忆的织缠</div>
+                    <div class="nickname">群内昵称: ＜#＞</div>
+                </div>
+                <div class="team-member">
+                    <div class="role">技术管理员</div>
+                    <div class="name">尚未公布</div>
+                    <div class="nickname">敬请期待</div>
+                </div>
+                <div class="team-member">
+                    <div class="role">技术管理员</div>
+                    <div class="name">尚未公布</div>
+                    <div class="nickname">敬请期待</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <!-- 操作系统平台 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                    <h3 class="card-title">操作系统平台</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://www.microsoft.com/" target="_blank"><i class="fab fa-microsoft"></i>微软官方</a></li>
+                    <li><a href="https://www.android.com/" target="_blank"><i class="fab fa-android"></i>安卓官方</a></li>
+                    <li><a href="https://www.linux.org/" target="_blank"><i class="fab fa-linux"></i>Linux官方</a></li>
+                    <li><a href="https://www.apple.com/" target="_blank"><i class="fab fa-apple"></i>Apple官方</a></li>
+                    <li><a href="https://www.kali.org/" target="_blank"><i class="fas fa-shield-alt"></i>Kali Linux</a></li>
+                </ul>
+            </div>
+            
+            <!-- 渗透测试工具 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-bug"></i></div>
+                    <h3 class="card-title">渗透测试平台</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://www.metasploit.com/" target="_blank"><i class="fas fa-external-link-alt"></i>Metasploit 框架</a></li>
+                    <li><a href="https://www.burpsuite.com/" target="_blank"><i class="fas fa-external-link-alt"></i>Burp Suite</a></li>
+                    <li><a href="https://www.wireshark.org/" target="_blank"><i class="fas fa-external-link-alt"></i>Wireshark 网络分析</a></li>
+                    <li><a href="https://www.parrotsec.org/" target="_blank"><i class="fas fa-external-link-alt"></i>Parrot Security OS</a></li>
+                    <li><a href="https://www.owasp.org/" target="_blank"><i class="fas fa-external-link-alt"></i>OWASP 项目</a></li>
+                </ul>
+            </div>
+            
+            <!-- 开源渗透项目 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3 class="card-title">开源渗透项目</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://github.com/trustedsec/social-engineer-toolkit" target="_blank"><i class="fab fa-github"></i>Social Engineer Toolkit</a></li>
+                    <li><a href="https://github.com/beefproject/beef" target="_blank"><i class="fab fa-github"></i>BeEF 浏览器漏洞框架</a></li>
+                    <li><a href="https://github.com/sqlmapproject/sqlmap" target="_blank"><i class="fab fa-github"></i>SQLMap 自动化注入</a></li>
+                    <li><a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank"><i class="fab fa-github"></i>Ghidra 逆向工程</a></li>
+                    <li><a href="https://github.com/cuckoosandbox/cuckoo" target="_blank"><i class="fab fa-github"></i>Cuckoo Sandbox 恶意软件分析</a></li>
+                </ul>
+            </div>
+            
+            <!-- 编程资源 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3 class="card-title">编程开发</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://github.com/" target="_blank"><i class="fab fa-github"></i>GitHub</a></li>
+                    <li><a href="https://stackoverflow.com/" target="_blank"><i class="fab fa-stack-overflow"></i>Stack Overflow</a></li>
+                    <li><a href="https://www.python.org/" target="_blank"><i class="fab fa-python"></i>Python 官方</a></li>
+                    <li><a href="https://developer.mozilla.org/" target="_blank"><i class="fas fa-code"></i>MDN Web Docs</a></li>
+                    <li><a href="https://www.jetbrains.com/" target="_blank"><i class="fas fa-jet-fighter"></i>JetBrains 开发工具</a></li>
+                </ul>
+            </div>
+            
+            <!-- 移动工具 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="card-title">移动工具</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://mt2.cn/" target="_blank"><i class="fas fa-wrench"></i>MT管理器</a></li>
+                    <li><a href="https://termux.com/" target="_blank"><i class="fas fa-terminal"></i>Termux 终端</a></li>
+                    <li><a href="https://www.octopusstore.xyz/" target="_blank"><i class="fas fa-store"></i>Octopus 应用商店</a></li>
+                    <li><a href="https://f-droid.org/" target="_blank"><i class="fas fa-download"></i>F-Droid 开源市场</a></li>
+                </ul>
+            </div>
+            
+            <!-- 人工智能与大数据 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="card-title">AI与大数据</h3>
+                </div>
+                <ul class="links">
+                    <li><a href="https://www.deepseek.com/" target="_blank"><i class="fas fa-robot"></i>DeepSeek</a></li>
+                    <li><a href="https://openai.com/" target="_blank"><i class="fas fa-ai"></i>OpenAI</a></li>
+                    <li><a href="https://www.kaggle.com/" target="_blank"><i class="fas fa-chart-line"></i>Kaggle 数据科学</a></li>
+                    <li><a href="https://pytorch.org/" target="_blank"><i class="fas fa-project-diagram"></i>PyTorch</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feedback-section">
+            <h2><i class="fas fa-comment-dots"></i> 用户反馈与提问</h2>
+            <form class="feedback-form">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="请输入您的邮箱">
+                </div>
+                <div class="form-group">
+                    <label for="phone">手机号</label>
+                    <input type="tel" id="phone" placeholder="请输入您的手机号">
+                </div>
+                <div class="form-group">
+                    <label for="category">反馈类型</label>
+                    <select id="category">
+                        <option value="">请选择反馈类型</option>
+                        <option value="suggestion">建议</option>
+                        <option value="bug">Bug报告</option>
+                        <option value="question">技术问题</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="message">反馈内容/问题描述</label>
+                    <textarea id="message" placeholder="请详细描述您的反馈或问题..."></textarea>
+                </div>
+                <div class="form-group full-width" style="text-align: center;">
+                    <button type="submit" class="btn">提交反馈</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="tutorials-section">
+            <h2><i class="fas fa-graduation-cap"></i> 2025年最新渗透教程</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb"><i class="fab fa-bilibili"></i></div>
+                    <div class="video-info">
+                        <div class="video-title">Web渗透测试入门到精通</div>
+                        <div class="video-desc">2025年最新Web安全渗透教程，涵盖最新漏洞和防御技术</div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"><i class="fab fa-bilibili"></i></div>
+                    <div class="video-info">
+                        <div class="video-title">内网渗透实战指南</div>
+                        <div class="video-desc">深入学习内网渗透技巧和横向移动方法</div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"><i class="fab fa-bilibili"></i></div>
+                    <div class="video-info">
+                        <div class="video-title">Android应用安全与逆向</div>
+                        <div class="video-desc">2025年移动安全最新技术深度解析</div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"><i class="fab fa-bilibili"></i></div>
+                    <div class="video-info">
+                        <div class="video-title">CTF竞赛实战解析</div>
+                        <div class="video-desc">从入门到精通，掌握CTF比赛核心技巧</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>第五域.404 &copy; 2025 | 为安全研究人员和开发者提供的高级资源导航</p>
+            <p>知识就是力量，安全是一种责任 | QQ群: 904027394</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加卡片悬停效果增强
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'all 0.5s ease';
+            });
+        });
+        
+        // 微调辉光动画
+        const glows = document.querySelectorAll('.glow');
+        glows.forEach(glow => {
+            glow.style.transition = 'all 8s ease-in-out';
+            setInterval(() => {
+                glow.style.transform = `translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) scale(${1 + Math.random() * 0.2})`;
+            }, 8000);
+        });
+        
+        // 团队成员卡片动画
+        document.querySelectorAll('.team-member').forEach(member => {
+            member.addEventListener('mouseenter', () => {
+                member.style.transform = 'translateY(-5px)';
+                member.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.3)';
+            });
+            
+            member.addEventListener('mouseleave', () => {
+                member.style.transform = 'translateY(0)';
+                member.style.boxShadow = 'none';
+            });
+        });
+        
+        // 表单提交处理
+        document.querySelector('.feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的反馈！我们会尽快处理您的问题。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
